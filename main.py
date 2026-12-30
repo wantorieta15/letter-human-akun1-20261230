@@ -9,7 +9,13 @@ The Postman, 70 out of 100: it writes like a dry bookkeeper who keeps score on t
 Letter number 898, code 94E549"""
 
 
+def validate_entry(text):
+    return 1 <= len(text) <= 1000 and "Letter number 898" in text
+
+
 def main():
+    if not validate_entry(ENTRY):
+        raise SystemExit("entry validation failed")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
